@@ -13,7 +13,10 @@ It is part of the [Sydia](https://github.com/stev3fvcks/Sydia) umbrella project,
 ---
 
 > **Official repository:** packages built with this tool are served from
-> <https://repo.sydia.dev/main/> (`deb [trusted=yes] https://repo.sydia.dev/main/ stable main`).
+> <https://repo.sydia.dev/> at the host root, GPG-signed, with its repository
+> website at the same URL. The archive keyring is
+> <https://repo.sydia.dev/sydia-archive-keyring.gpg>; add the source with
+> `deb [signed-by=/etc/apt/keyrings/sydia.gpg] https://repo.sydia.dev/ stable main`.
 > Publish there with [sydia-server-mcp](https://github.com/stev3fvcks/sydia-server-mcp).
 > Site: <https://sydia.dev>.
 
