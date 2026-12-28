@@ -1,0 +1,4 @@
+#!/bin/sh
+# Example maintainer script. sydia-package-mcp copies this file into the
+# control archive (mode 0755) but never executes it while building.
+exit 0

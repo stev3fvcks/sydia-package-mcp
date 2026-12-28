@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Byte-compile sources and tests
+        run: python3 -m compileall -q src tests
+
+      - name: Unit tests
+        run: PYTHONPATH=src python3 -m unittest discover -s tests -v
+
+      - name: Smoke build (example package, deterministic, inspectable)
+        run: |
+          TMP="$(mktemp -d)"
+          cp -R examples/hello-tweak "$TMP/hello-tweak"
+          SYDIA_PACKAGE_WORKSPACE="$TMP" PYTHONPATH=src python3 - "$TMP" <<'PY'
+          import os
+          import sys
+
+          from sydia_package_mcp import Workspace, build_package, inspect_deb, list_packages, validate_control
+
+          ws = Workspace(sys.argv[1])
+          with open(os.path.join(ws.root, "hello-tweak", "control"), encoding="utf-8") as fh:
+              result = validate_control(fh.read())
+          assert result["valid"], result
+          assert result["warnings"] == [], result
+
+          first = build_package(ws, "hello-tweak")
+          second = build_package(ws, "hello-tweak", "dist/second.deb")
+          assert first["sha256"] == second["sha256"], "build is not deterministic"
+          info = inspect_deb(ws, first["path"])
+          assert info["sha256"] == first["sha256"]
+          assert info["scripts"] == ["postinst"], info["scripts"]
+          assert "./Library/Application Support/HelloTweak/hello.txt" in info["files"], info["files"]
+          assert list_packages(ws)["count"] == 2
+          print("smoke build ok:", first["path"], first["sha256"])
+          PY
+
+      - name: Smoke test (MCP stdio handshake)
+        run: |
+          TMP="$(mktemp -d)"
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
+            '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+            '{"jsonrpc":"2.0","id":3,"method":"ping"}' \
+            | SYDIA_PACKAGE_WORKSPACE="$TMP" PYTHONPATH=src python3 -m sydia_package_mcp > "$TMP/mcp.out"
+          python3 - "$TMP/mcp.out" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as fh:
+              messages = [json.loads(line) for line in fh if line.strip()]
+          assert len(messages) == 3, messages
+          assert messages[0]["result"]["serverInfo"]["name"] == "sydia-package-mcp"
+          names = [tool["name"] for tool in messages[1]["result"]["tools"]]
+          assert names == ["validate_control", "create_package", "build_package", "inspect_deb", "list_packages"], names
+          assert messages[2]["result"] == {}
+          print("mcp stdio handshake ok")
+          PY

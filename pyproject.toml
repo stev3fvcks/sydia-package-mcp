@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sydia-package-mcp"
+version = "0.1.0"
+description = "MCP stdio server and stdlib-only Python library for authoring, validating, building and inspecting Debian .deb packages for jailbreak/Cydia-style iOS repositories."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "stev3fvcks", email = "128114274+stev3fvcks@users.noreply.github.com" }]
+keywords = ["mcp", "model-context-protocol", "deb", "debian", "jailbreak", "cydia", "sileo", "ios", "packaging", "sydia"]
+dependencies = []
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: System :: Archiving :: Packaging",
+]
+
+[project.urls]
+Homepage = "https://github.com/stev3fvcks/sydia-package-mcp"
+Repository = "https://github.com/stev3fvcks/sydia-package-mcp"
+"Bug Tracker" = "https://github.com/stev3fvcks/sydia-package-mcp/issues"
+"Umbrella project" = "https://github.com/stev3fvcks/Sydia"
+
+[project.scripts]
+sydia-package-mcp = "sydia_package_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

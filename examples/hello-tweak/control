@@ -1,0 +1,14 @@
+Package: com.example.hellotweak
+Name: Hello Tweak
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Sydia Contributors <hello@example.com>
+Author: Sydia Contributors <hello@example.com>
+Section: Tweaks
+Depiction: https://example.com/depiction/hellotweak
+Homepage: https://example.com/hellotweak
+Icon: https://example.com/icon.png
+Description: Example package for sydia-package-mcp
+ Demonstrates the project layout: control, layout/ and scripts/.
+ .
+ Replace the package id and payload with your own files.
