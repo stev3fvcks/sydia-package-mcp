@@ -1,6 +1,6 @@
 # sydia-package-mcp
 
-*Making the jailbreak community AI and modern open-source software development ready.*
+*Making the jailbreak community ready for AI and modern open-source software development.*
 
 `sydia-package-mcp` is a **Model Context Protocol (MCP) stdio server** and reusable **Python library** for authoring, validating, building and inspecting Debian `.deb` packages for modern jailbreak / Cydia-style iOS repositories (architectures `iphoneos-arm64`, `iphoneos-arm` and `all`).
 
@@ -11,6 +11,12 @@ It is part of the [Sydia](https://github.com/stev3fvcks/Sydia) umbrella project,
 - [sydia-package-mcp](https://github.com/stev3fvcks/sydia-package-mcp) — this repository
 
 ---
+
+> **Official repository:** packages built with this tool are served from
+> <https://repo.sydia.dev/main/> (`deb [trusted=yes] https://repo.sydia.dev/main/ stable main`).
+> Publish there with [sydia-server-mcp](https://github.com/stev3fvcks/sydia-server-mcp).
+> Site: <https://sydia.dev>.
+
 
 ## Why this exists
 
